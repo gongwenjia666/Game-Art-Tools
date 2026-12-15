@@ -18,6 +18,7 @@
 | 04 一键遮罩 | `mask-tool.html` | 图片转黑白遮罩图或 Sobel 边缘图，支持 Alpha 通道来源、羽化、扩图画布，可输出到 Alpha 通道 |
 | 05 特效网格生成 | `effect-mesh/index.html` | 刀光 / 飘带 / 环形 / 球面 / 光束等特效网格，实时 3D 预览、UV 预览与旋转滚动、纹理预览，支持 OBJ / FBX 导出（第三方 MIT 项目，见 `effect-mesh/NOTICE.md`） |
 | 06 Spine JSON 降级 | `spine-json-downgrade/index.html` | 读 4.3 导出的 Spine JSON，拆回 4.2 兼容 schema（统一 constraints → ik/transform/path、皮肤约束引用归位、drawOrder 首帧补 time=0），输出结构变化与丢失项报告 |
+| 07 树木生成 | `proc-three-tree/index.html` | 程序化树木 / 植被生成：WebGL2 实时编辑枝干、叶簇、LOD 与风场，烘焙深度 impostor，导出 GLB 模型与 PBR 贴图，另有 1362 种植物预设（第三方 MIT 项目，见 `proc-three-tree/NOTICE.md`） |
 | 像素化 | `pixelate.html` | 像素化 / 马赛克处理（首页暂未挂入口，可直接访问） |
 
 ## 目录结构
@@ -42,6 +43,10 @@
 │   ├── assets/
 │   ├── LICENSE
 │   └── NOTICE.md           # 来源与改动说明
+├── proc-three-tree/        # 树木生成（ProcThreeTree / TreeGen Studio 单文件构建产物，MIT）
+│   ├── index.html          # 约 25 MB，资源全部内联
+│   ├── LICENSE
+│   └── NOTICE.md           # 来源与改动说明
 ├── tests/                  # 精度测试脚本
 └── _dev/                   # 开发期调试脚本与中间产物，非工具本体
 ```
@@ -53,6 +58,13 @@
 - 已覆盖：4.3 统一 `constraints` 数组按类型拆回 `ik` / `transform` / `path`；变换、路径的混合字段按 `properties` 默认 100% 规则还原；皮肤里的约束引用按名字归位；`drawOrder` 首帧补 `time=0`；递归清除 `null`
 - 明确不做：物理约束（4.3 结构无法映射）、`slider`、`inherit` 时间轴、裁剪附件 `convex/inverse` 等 4.3 独有内容——这些会在报告里逐项列出，不会静默丢弃
 - 转换逻辑与桌面工具 `Spine43BatchConverter` 的 4.2 中间层逐函数对齐，并用 100 组随机生成的 4.3 JSON 与其 Python 实现做过逐字段对拍（结果完全一致）
+
+### 07 树木生成说明
+
+- 来源：`SamG-Coder/ProcThreeTree`（TreeGen Studio）v2.14.0，MIT，Fork 在 `gongwenjia666/ProcThreeTree`
+- 集成形态：上游 `npm run build:pages` 产出的单文件 `TreeGen.html`（约 25 MB，Three.js / 字体 / 图标全部内联，零外部请求），重命名为 `index.html` 直接放进子目录，**代码零改动**
+- 能力：程序化生成树木与植被网格，实时调枝干走向、叶簇分布、LOD 与风场，烘焙可重打光的深度 impostor，导出 GLB / PBR 贴图；另带 1362 种植物预设、54 个景物与 25 组岩石
+- 注意：首次打开要下载整包 25 MB，建议走 `http://` 静态服务器；界面保持上游英文，未做汉化
 
 ## 本地运行
 
