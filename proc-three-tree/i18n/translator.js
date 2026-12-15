@@ -13,8 +13,18 @@
 
   const dict = window.TREEGEN_ZH || {};
   const rules = Array.isArray(dict.__rules) ? dict.__rules : [];
-  const SKIP_TAGS = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEXTAREA: 1, CODE: 1, PRE: 1, TITLE: 1 };
+  // CODE 不跳过：着色器属性面板用 <code> 显示节点键名（如 canopy），需要一起翻译
+  const SKIP_TAGS = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEXTAREA: 1, PRE: 1, TITLE: 1 };
   const ATTRS = ['title', 'placeholder', 'aria-label', 'aria-description', 'alt'];
+
+  // 大小写不敏感的兜底索引：DOM 里常被 CSS text-transform 显示成 "Base Colour"，
+  // 而源码里是 "Base colour"，这样两种写法都能命中。
+  const lower = new Map();
+  Object.keys(dict).forEach(function (k) {
+    if (k === '__rules') return;
+    const lk = k.toLowerCase();
+    if (!lower.has(lk)) lower.set(lk, dict[k]);
+  });
 
   const cache = new Map();
   let enabled = false;
@@ -34,11 +44,14 @@
 
     const lead = raw.match(/^\s*/)[0];
     const trail = raw.match(/\s*$/)[0];
-    const core = raw.trim();
+    // 连续空白归一，才能匹配源码里带对位空格的提示行
+    const core = raw.trim().replace(/\s+/g, ' ');
     let out = raw;
 
     if (has(dict, core) && typeof dict[core] === 'string') {
       out = lead + dict[core] + trail;
+    } else if (lower.has(core.toLowerCase())) {
+      out = lead + lower.get(core.toLowerCase()) + trail;
     } else {
       for (let i = 0; i < rules.length; i++) {
         const re = rules[i][0];
@@ -97,6 +110,16 @@
       const next = tr(base);
       // 只在真正需要时才写，写同值也会触发 attribute 记录，会自激成死循环
       if (next !== base && el.getAttribute(name) !== next) el.setAttribute(name, next);
+    }
+    // 可编辑输入框里的值（如图名 "Woodland daylight"、节点标签 "Leaf light"）
+    // 也必须走属性，否则标题一直是英文；正在输入的那个框不动，避免抢光标。
+    const tag = el.nodeName;
+    if ((tag === 'INPUT' || tag === 'TEXTAREA') && el !== document.activeElement) {
+      const v = el.value;
+      if (typeof v === 'string' && v.length > 1) {
+        const nv = tr(v);
+        if (nv !== v) el.value = nv;
+      }
     }
   }
 
