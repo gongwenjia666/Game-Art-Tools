@@ -43,14 +43,17 @@
 │   ├── assets/
 │   ├── LICENSE
 │   └── NOTICE.md           # 来源与改动说明
-├── proc-three-tree/        # 树木生成（ProcThreeTree / TreeGen Studio 单文件构建产物，MIT）
-│   ├── index.html          # 上游原版，约 25 MB，资源全部内联
-│   ├── zh.html             # 中文入口：iframe 载入原版 + 注入语言包，可切中/英
+├── proc-three-tree/        # 树木生成（ProcThreeTree / TreeGen Studio 分包构建，MIT）
+│   ├── index.html          # 分包版入口（40 KB）
+│   ├── assets/             # JS / CSS / 字体 + 1450 张缩略图（独立 webp，按需加载）
+│   ├── zh.html             # 中文入口：iframe 载入 index.html + 注入语言包，可切中/英
 │   ├── i18n/
 │   │   ├── zh-CN.js        # 词条表（原文 → 译文）+ 动态文案正则
 │   │   └── translator.js   # 运行时翻译引擎
+│   ├── offline/TreeGen.html # 上游原版单文件（25 MB），仅供离线
+│   ├── build.sh            # 重新构建分包版
 │   ├── LICENSE
-│   └── NOTICE.md           # 来源、汉化方案与更新说明
+│   └── NOTICE.md           # 来源、构建方式、汉化方案与更新说明
 ├── tests/                  # 精度测试脚本
 └── _dev/                   # 开发期调试脚本与中间产物，非工具本体
 ```
@@ -66,11 +69,12 @@
 ### 07 树木生成说明
 
 - 来源：`SamG-Coder/ProcThreeTree`（TreeGen Studio）v2.14.0，MIT，Fork 在 `gongwenjia666/ProcThreeTree`
-- 集成形态：上游 `npm run build:pages` 产出的单文件 `TreeGen.html`（约 25 MB，Three.js / 字体 / 图标全部内联，零外部请求），重命名为 `index.html` 直接放进子目录，**代码零改动**
+- 集成形态：用上游源码做**分包构建**（`vite build`，仅把 `assetsInlineLimit` 设为 0），业务代码零改动，产物见 `build.sh`
 - 能力：程序化生成树木与植被网格，实时调枝干走向、叶簇分布、LOD 与风场，烘焙可重打光的深度 impostor，导出 GLB / PBR 贴图；另带 1362 种植物预设、54 个景物与 25 组岩石
-- 注意：首次打开要下载整包 25 MB，建议走 `http://` 静态服务器
-- 汉化：**不改 `index.html`**，中文界面由 `zh.html` + `i18n/` 在运行时覆盖，左下角「中 / EN」一键切换，选择记在本地。词条没覆盖到的文案原样保留英文，往 `i18n/zh-CN.js` 里补一行即可
-- 更新：上游发版后只替换 `proc-three-tree/index.html`，语言包与壳页面不用动
+- 体积：入口 HTML 40 KB，首屏 gzip 约 2.8 MB；1583 张缩略图拆成独立 webp 按需加载（上游单文件版 25 MB，gzip 仍 16.7 MB，手机上要等十几秒）
+- 更新：`cd proc-three-tree && bash build.sh`，重新构建 `index.html` + `assets/`；语言包不用动
+- 注意：建议走 `http://` 静态服务器，`file://` 下只有 `offline/TreeGen.html` 能直接用
+- 汉化：**不改上游产物**，中文界面由 `zh.html` + `i18n/` 在运行时覆盖，左下角「中 / EN」一键切换，选择记在本地。词条没覆盖到的文案原样保留英文，往 `i18n/zh-CN.js` 里补一行即可
 
 ## 本地运行
 
