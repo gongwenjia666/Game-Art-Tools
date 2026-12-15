@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>树木生成 · TreeGen Studio（中文界面）</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0e1013; overflow: hidden; }
+  #app { display: block; width: 100%; height: 100%; border: 0; }
+  #lang {
+    position: fixed; left: 12px; bottom: 42px; z-index: 2147483000;
+    font: 12px/1 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    opacity: .55; transition: opacity .15s;
+  }
+  #lang:hover { opacity: 1; }
+  #lang button {
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    min-width: 46px; padding: 6px 9px; cursor: pointer;
+    color: #e8e6e3; background: rgba(22, 26, 32, .92);
+    border: 1px solid #2e3340; border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .35);
+  }
+  #lang button:hover { border-color: #4a5262; background: #1b1f27; }
+  #lang .dot { width: 7px; height: 7px; border-radius: 50%; background: #37d6c3; }
+  #lang.en .dot { background: #5f6672; }
+  #lang .tip { color: #9aa0ad; }
+</style>
+</head>
+<body>
+
+<iframe id="app" src="index.html" allow="fullscreen; clipboard-write; clipboard-read; downloads"></iframe>
+
+<div id="lang" class="zh">
+  <button id="btn" title="切换界面语言 / switch interface language（中文 ⇄ English）">
+    <span class="dot"></span><span id="label">中</span>
+  </button>
+</div>
+
+<script>
+(function () {
+  var KEY = 'treegen.lang';
+  var frame = document.getElementById('app');
+  var box = document.getElementById('lang');
+  var label = document.getElementById('label');
+  var engine = null;
+
+  function wantZh() {
+    try { return localStorage.getItem(KEY) !== 'en'; } catch (e) { return true; }
+  }
+  function remember(zh) {
+    try { localStorage.setItem(KEY, zh ? 'zh' : 'en'); } catch (e) {}
+  }
+  function paint(zh) {
+    box.className = zh ? 'zh' : 'en';
+    label.textContent = zh ? '中' : 'EN';
+  }
+
+  function load(doc, win, file) {
+    return new Promise(function (resolve) {
+      var s = doc.createElement('script');
+      s.src = new URL('i18n/' + file, document.baseURI).href;
+      s.onload = resolve;
+      s.onerror = resolve;
+      doc.head.appendChild(s);
+    });
+  }
+
+  function boot() {
+    var doc = frame.contentDocument;
+    var win = frame.contentWindow;
+    if (!doc || !win) return;
+    // 先关掉自动汉化，由本页按用户选择决定
+    win.TREEGEN_ZH_AUTO = false;
+    Promise.resolve()
+      .then(function () { return load(doc, win, 'zh-CN.js'); })
+      .then(function () { return load(doc, win, 'translator.js'); })
+      .then(function () {
+        engine = win.TreeGenI18n;
+        if (!engine) return;
+        if (wantZh()) engine.enable();
+        paint(!!engine.active);
+      });
+  }
+
+  frame.addEventListener('load', boot);
+
+  document.getElementById('btn').addEventListener('click', function () {
+    if (!engine) return;
+    var zh = engine.toggle();
+    remember(zh);
+    paint(zh);
+  });
+
+  paint(wantZh());
+})();
+</script>
+
+</body>
+</html>

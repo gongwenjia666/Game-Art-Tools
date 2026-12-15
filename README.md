@@ -18,7 +18,7 @@
 | 04 一键遮罩 | `mask-tool.html` | 图片转黑白遮罩图或 Sobel 边缘图，支持 Alpha 通道来源、羽化、扩图画布，可输出到 Alpha 通道 |
 | 05 特效网格生成 | `effect-mesh/index.html` | 刀光 / 飘带 / 环形 / 球面 / 光束等特效网格，实时 3D 预览、UV 预览与旋转滚动、纹理预览，支持 OBJ / FBX 导出（第三方 MIT 项目，见 `effect-mesh/NOTICE.md`） |
 | 06 Spine JSON 降级 | `spine-json-downgrade/index.html` | 读 4.3 导出的 Spine JSON，拆回 4.2 兼容 schema（统一 constraints → ik/transform/path、皮肤约束引用归位、drawOrder 首帧补 time=0），输出结构变化与丢失项报告 |
-| 07 树木生成 | `proc-three-tree/index.html` | 程序化树木 / 植被生成：WebGL2 实时编辑枝干、叶簇、LOD 与风场，烘焙深度 impostor，导出 GLB 模型与 PBR 贴图，另有 1362 种植物预设（第三方 MIT 项目，见 `proc-three-tree/NOTICE.md`） |
+| 07 树木生成 | `proc-three-tree/zh.html`（中文）/ `index.html`（英文原版） | 程序化树木 / 植被生成：WebGL2 实时编辑枝干、叶簇、LOD 与风场，烘焙深度 impostor，导出 GLB 模型与 PBR 贴图，另有 1362 种植物预设（第三方 MIT 项目，见 `proc-three-tree/NOTICE.md`） |
 | 像素化 | `pixelate.html` | 像素化 / 马赛克处理（首页暂未挂入口，可直接访问） |
 
 ## 目录结构
@@ -44,9 +44,13 @@
 │   ├── LICENSE
 │   └── NOTICE.md           # 来源与改动说明
 ├── proc-three-tree/        # 树木生成（ProcThreeTree / TreeGen Studio 单文件构建产物，MIT）
-│   ├── index.html          # 约 25 MB，资源全部内联
+│   ├── index.html          # 上游原版，约 25 MB，资源全部内联
+│   ├── zh.html             # 中文入口：iframe 载入原版 + 注入语言包，可切中/英
+│   ├── i18n/
+│   │   ├── zh-CN.js        # 词条表（原文 → 译文）+ 动态文案正则
+│   │   └── translator.js   # 运行时翻译引擎
 │   ├── LICENSE
-│   └── NOTICE.md           # 来源与改动说明
+│   └── NOTICE.md           # 来源、汉化方案与更新说明
 ├── tests/                  # 精度测试脚本
 └── _dev/                   # 开发期调试脚本与中间产物，非工具本体
 ```
@@ -64,7 +68,9 @@
 - 来源：`SamG-Coder/ProcThreeTree`（TreeGen Studio）v2.14.0，MIT，Fork 在 `gongwenjia666/ProcThreeTree`
 - 集成形态：上游 `npm run build:pages` 产出的单文件 `TreeGen.html`（约 25 MB，Three.js / 字体 / 图标全部内联，零外部请求），重命名为 `index.html` 直接放进子目录，**代码零改动**
 - 能力：程序化生成树木与植被网格，实时调枝干走向、叶簇分布、LOD 与风场，烘焙可重打光的深度 impostor，导出 GLB / PBR 贴图；另带 1362 种植物预设、54 个景物与 25 组岩石
-- 注意：首次打开要下载整包 25 MB，建议走 `http://` 静态服务器；界面保持上游英文，未做汉化
+- 注意：首次打开要下载整包 25 MB，建议走 `http://` 静态服务器
+- 汉化：**不改 `index.html`**，中文界面由 `zh.html` + `i18n/` 在运行时覆盖，左下角「中 / EN」一键切换，选择记在本地。词条没覆盖到的文案原样保留英文，往 `i18n/zh-CN.js` 里补一行即可
+- 更新：上游发版后只替换 `proc-three-tree/index.html`，语言包与壳页面不用动
 
 ## 本地运行
 
