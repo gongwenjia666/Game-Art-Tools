@@ -1,0 +1,1 @@
+var{sin:c,cos:s,PI:h,tan:p,hypot:y}=Math;function k(n,r,o,t,e=38,u=0){let b=o*s(r);return{eye:[u+b*c(t),n+o*c(r),b*s(t)],aim:[u,n,0],lens:e,bank:0,rush:0,half:o*p(e*h/360)}}function x(n,r,o,t,e){return{eye:[n[0]+t*c(r),n[1]+o,n[2]+t*s(r)],aim:n,lens:e,bank:0,half:y(o,t)*p(e*h/360),rush:0}}function F(n,r=0,o=0){return n.bank=r,n.rush=o,n}export{k as a,x as b,F as c};

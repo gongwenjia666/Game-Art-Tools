@@ -1,0 +1,21 @@
+import{a as m}from"./chunk-J75L53QK.js";import{o as p}from"./chunk-5KSHM2KI.js";var f=(e,o,n)=>Math.max(o,Math.min(n,e)),y=(e,o,n)=>e+(o-e)*n,v=(e,o,n)=>{let a=f((n-e)/Math.max(1e-6,o-e),0,1);return a*a*(3-2*a)},w=Math.PI/180;function M(e,o){let n=e/o;return Math.exp(-(n*n))}function x(e){let o=e.T;return{uShadow:{value:new o.Color(e.palette[0])},uMid:{value:new o.Color(e.palette[1])},uHigh:{value:new o.Color(e.palette[2])},uTime:{value:0},uPhase:{value:0},uEnv:{value:1},uSeed:{value:e.seed%997*.137+1},uIntensity:{value:1}}}function T(e,o,n,a="once"){let r=Math.max(.05,o.duration||2.5),t=n.shieldMode==="still"||a==="still",s=t?r*.42:Math.max(0,e),i=t?.42:a==="loop"?s/r%1:f(s/r,0,1),l=a==="loop"?1:v(0,.06,i)*(1-v(.84,1,i));return{p:i,env:l,t:s,dur:r,still:t}}function A(e){let o=new Set,n=new Set,a=new Set;function r(t,s,i,l){return t.name=s,t.renderOrder=i,t.frustumCulled=!1,l.add(t),o.add(t),t}return{add(t){return t&&(e.group.add(t),o.add(t),t)},trackGeo(t){return n.add(t),t},trackMat(t){return a.add(t),t},mesh(t,s,i,l=1,c=e.group){return r(new e.T.Mesh(s,i),t,l,c)},instances(t,s,i,l,c=1,u=e.group){let d=new e.T.InstancedMesh(s,i,l);return d.instanceMatrix.setUsage(e.T.DynamicDrawUsage),r(d,t,c,u)},dispose(){let t=[];for(let s of o)o.has(s.parent)||t.push(s);m(t,n,a);for(let s of t)s.removeFromParent();o.clear(),n.clear(),a.clear()}}}function P(e,o,n,a=-1/0){let r=new e.T.Vector3,t={color:o,position:[0,0,0],intensity:0,distance:n};return(s,i,l=o)=>{r.copy(s),e.group?.parent&&e.group.localToWorld(r),r.y=Math.max(a,r.y),r.toArray(t.position),t.color=l,t.intensity=i,e.emitLight(t)}}function S(e,o,n){return n.copy(o),e&&e.worldToLocal(n),n}function L(e,o,n,a=null){if(Array.isArray(o)&&o.length>=3)return[o[0],o[1],o[2]];if(typeof o=="string"&&o.length){let r=e.anchors?.sample?.(o,n);if(Array.isArray(r)&&r.length>=3)return r;let t=e.anchors?.get?.(o);if(Array.isArray(t)&&t.length>=3)return t}return a}function R(e){let o=new e.T.Matrix4,n=new e.T.Vector3;return{refresh(){e.group.updateWorldMatrix(!0,!1),o.copy(e.group.matrixWorld).invert(),o.elements[15]===0&&o.identity()},write(a,r,t=0,s=0){n.set(r[0]+t,r[1]+s,r[2]).applyMatrix4(o).toArray(a)}}}function k(e,o){let n=(o+1)*2,a=e.geo.dynamicAttribute(n,3),r=new Float32Array(n*2),t=new Float32Array(n);for(let i=0;i<=o;i++){let l=i/o,c=i*2;r[c*2]=l,r[c*2+1]=0,t[c]=0,r[(c+1)*2]=l,r[(c+1)*2+1]=1,t[c+1]=1}return{geometry:e.geo.buildGeometry({position:a,uv:[r,2],aEdge:[t,1]},e.geo.stripIndices(o)),posAttr:a,steps:o}}function I(e,o,n){let a=e.posAttr.array;for(let r=0;r<=e.steps;r++){let t=o[r],s=n[r],i=r*6;a[i]=t[0],a[i+1]=t[1],a[i+2]=t[2],a[i+3]=s[0],a[i+4]=s[1],a[i+5]=s[2]}e.posAttr.needsUpdate=!0}function B(e,o=1.8,n=17){let a=e.jumpRng(n),r=new e.T.OctahedronGeometry(1,0),t=r.attributes.position;for(let s=0;s<t.count;s++){let i=t.getX(s),l=t.getY(s),c=t.getZ(s),u=.75+.45*a();t.setXYZ(s,i*u,l*o*(.8+.35*a()),c*u)}return r.computeVertexNormals(),r}function C(e,{uniforms:o,vertex:n,fragment:a,chunks:r=[],blending:t=e.T.AdditiveBlending,depthWrite:s=!1,side:i=e.T.DoubleSide}){return e.material({uniforms:o,chunks:["sat","tau","hash21_a","noise2d","fbm3","styleHelpers",...r],look:e.style,transparent:!0,depthWrite:s,side:i,forceSinglePass:!0,blending:t,vertex:n,fragment:a})}var D=e=>p[e],E=`
+  vec4 billboardMV(vec3 worldPos, vec2 offset){
+    vec4 mv = modelViewMatrix * vec4(worldPos, 1.0);
+    mv.xy += offset;
+    return mv;
+  }
+  vec4 streakMV(vec3 worldPos, vec3 worldVel, vec2 localXY, float width, float lengthScale){
+    vec4 mv = modelViewMatrix * vec4(worldPos, 1.0);
+    vec3 vd = (modelViewMatrix * vec4(worldVel, 0.0)).xyz;
+    vec2 dir = length(vd.xy) > 1e-4 ? normalize(vd.xy) : vec2(0.0, 1.0);
+    vec2 side = vec2(-dir.y, dir.x);
+    mv.xy += side * (localXY.x * width) + dir * (localXY.y * lengthScale);
+    return mv;
+  }
+`,_=`
+  vec3 rampPalette(float t, vec3 c0, vec3 c1, vec3 c2){
+    float s = sat(t);
+    vec3 col = s < 0.5 ? mix(c0, c1, s * 2.0) : mix(c1, c2, (s - 0.5) * 2.0);
+    return isToon(uLook) ? floor(col * 4.0 + 0.35) / 4.0 : col;
+  }
+`;export{f as a,y as b,v as c,w as d,M as e,x as f,T as g,A as h,P as i,S as j,L as k,R as l,k as m,I as n,B as o,C as p,D as q,E as r,_ as s};

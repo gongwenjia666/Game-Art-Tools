@@ -19,6 +19,7 @@
 | 05 特效网格生成 | `effect-mesh/index.html` | 刀光 / 飘带 / 环形 / 球面 / 光束等特效网格，实时 3D 预览、UV 预览与旋转滚动、纹理预览，支持 OBJ / FBX 导出（第三方 MIT 项目，见 `effect-mesh/NOTICE.md`） |
 | 06 Spine JSON 降级 | `spine-json-downgrade/index.html` | 读 4.3 导出的 Spine JSON，拆回 4.2 兼容 schema（统一 constraints → ik/transform/path、皮肤约束引用归位、drawOrder 首帧补 time=0），输出结构变化与丢失项报告 |
 | 07 树木生成 | `proc-three-tree/zh.html`（中文）/ `index.html`（英文原版） | 程序化树木 / 植被生成：WebGL2 实时编辑枝干、叶簇、LOD 与风场，烘焙深度 impostor，导出 GLB 模型与 PBR 贴图，另有 1362 种植物预设（第三方 MIT 项目，见 `proc-three-tree/NOTICE.md`） |
+| 08 程序化特效生成 | `vfx/index.html` | Three.js + WebGL 2 实时 VFX 工作台：4,930 个程序化法术 / 刀光 / 光束 / 召唤预设与 Eteru Survival 小游戏，可调参、换种子、导出 3D 模块 / shader 图集 / 图片 / 视频；已裁去其他 14 种语言，仅保留中文与 English（第三方 Apache-2.0 项目，见 `vfx/NOTICE`） |
 | 像素化 | `pixelate.html` | 像素化 / 马赛克处理（首页暂未挂入口，可直接访问） |
 
 ## 目录结构
@@ -54,6 +55,14 @@
 │   ├── build.sh            # 重新构建分包版
 │   ├── LICENSE
 │   └── NOTICE.md           # 来源、构建方式、汉化方案与更新说明
+├── vfx/                    # 程序化特效生成（Eteru-ThreeJS-VFX 构建产物，Apache-2.0）
+│   ├── index.html          # 入口（中文为默认语言，可切 English）
+│   ├── app.js / app.css    # esbuild 打包产物 + chunks/ 懒加载分包
+│   ├── assets/             # 特效贴图、音乐、音效、缩略图
+│   ├── index/              # 目录检索索引
+│   ├── licenses.txt        # 第三方许可汇总
+│   ├── LICENSE / NOTICE / THIRD_PARTY.md
+│   └── source.zip          # 原始源码包（界面内下载）
 ├── tests/                  # 精度测试脚本
 └── _dev/                   # 开发期调试脚本与中间产物，非工具本体
 ```

@@ -1,0 +1,1 @@
+function m(u=2048){let e=[],r=0;function s(t,n,i){if(r>=u)return[t,n,i];let o=e[r++];if(!o){let c=[t,n,i];return e.push(c),c}return o[0]=t,o[1]=n,o[2]=i,o}return{point:s,shift:(t,n=0,i=0,o=0)=>s(t[0]+n,t[1]+i,t[2]+o),mix:(t,n,i)=>s(t[0]+(n[0]-t[0])*i,t[1]+(n[1]-t[1])*i,t[2]+(n[2]-t[2])*i),reset(){r=0}}}export{m as a};
