@@ -41,10 +41,10 @@ integrated as the `vfx/` module of Game-Art-Tools and served from
 https://gongwenjia666.github.io/Game-Art-Tools/vfx/
 
 Changes made to the upstream source before building:
-  * src/i18n/languages.js reduced to English (en) and Simplified Chinese (zh);
+  * src/i18n/languages.js reduced to Simplified Chinese (zh) and English (en);
     the other 14 locale packs (pl de ja ko es pt fr tr th uk it cs hu ru)
     and their flag artwork were removed.
-  * Default UI language for first-time visitors changed from en to zh.
+  * Chinese is the first / default language, English second.
   * No other source, shader, asset or behavior was modified.
 
 Upstream project and full source: https://github.com/SunneV/Eteru-ThreeJS-VFX
