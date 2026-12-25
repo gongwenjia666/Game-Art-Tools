@@ -20,7 +20,7 @@
 | 06 Spine JSON 降级 | `spine-json-downgrade/index.html` | 读 4.3 导出的 Spine JSON，拆回 4.2 兼容 schema（统一 constraints → ik/transform/path、皮肤约束引用归位、drawOrder 首帧补 time=0），输出结构变化与丢失项报告 |
 | 07 树木生成 | `proc-three-tree/zh.html`（中文）/ `index.html`（英文原版） | 程序化树木 / 植被生成：WebGL2 实时编辑枝干、叶簇、LOD 与风场，烘焙深度 impostor，导出 GLB 模型与 PBR 贴图，另有 1362 种植物预设（第三方 MIT 项目，见 `proc-three-tree/NOTICE.md`） |
 | 08 程序化特效生成 | `vfx/index.html` | Three.js + WebGL 2 实时 VFX 工作台：4,930 个程序化法术 / 刀光 / 光束 / 召唤预设与 Eteru Survival 小游戏，可调参、换种子、导出 3D 模块 / shader 图集 / 图片 / 视频；已裁去其他 14 种语言，仅保留中文与 English（第三方 Apache-2.0 项目，见 `vfx/NOTICE`） |
-| 09 3D 特效编辑器 | `tsubunova/index.html` | TsubuNova：粒子 + 烟雾 + 着色器节点搭 3D 特效，时间轴 / 图层可编辑，导出 Unreal / Unity / Godot 与 PNG 序列帧（含可编辑 PNG 工程），内置 7 个示例工程；已裁为仅中文与 English、中文默认（第三方 MIT 项目，见 `tsubunova/NOTICE.md`） |
+| 09 3D 特效编辑器 | `tsubunova/index.html` | TsubuNova：粒子 + 烟雾 + 着色器节点搭 3D 特效，时间轴 / 图层可编辑；**浏览器内直接导出 Unreal Engine / Unity（Built-in、URP、HDRP）/ Godot 工程 ZIP**（本地生成、不上传，产物与桌面版逐字节一致），另有工程 JSON、便携 ZIP、视频与可编辑 PNG；已裁为仅中文与 English、中文默认（第三方 MIT 项目，见 `tsubunova/NOTICE.md`） |
 | 像素化 | `pixelate.html` | 像素化 / 马赛克处理（首页暂未挂入口，可直接访问） |
 
 ## 目录结构
@@ -67,6 +67,7 @@
 ├── tsubunova/              # 3D 特效编辑器（TsubuNova 静态构建产物，MIT）
 │   ├── index.html          # 入口（中文为默认语言，可切 English）
 │   ├── main.js / studio.css / audio.js / card.js / movie.js
+│   ├── export.js           # 浏览器端引擎导出器（Worker，按需加载）
 │   ├── tsubunova.wasm / tsubunova-hd.wasm
 │   ├── examples/           # 示例工程
 │   ├── LICENSE / NOTICE.md / SOUND-CREDITS.txt
